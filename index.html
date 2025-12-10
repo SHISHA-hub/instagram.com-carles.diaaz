@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tu Información IP</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f3f3f3;
+    text-align: center;
+    padding-top: 40px;
+  }
+  .box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 420px;
+    margin: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  h1 { margin-bottom: 20px; }
+  p { font-size: 18px; }
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h1>Información de tu IP</h1>
+  <p><strong>IP:</strong> <span id="ip">Cargando...</span></p>
+  <p><strong>VPN:</strong> <span id="vpn">Cargando...</span></p>
+  <p><strong>País:</strong> <span id="country">Cargando...</span></p>
+  <p><strong>Ciudad:</strong> <span id="city">Cargando...</span></p>
+  <p><strong>Proveedor (ISP):</strong> <span id="isp">Cargando...</span></p>
+</div>
+
+<script>
+fetch("https://ipapi.co/json/")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("ip").innerText = data.ip;
+    document.getElementById("country").innerText = data.country_name;
+    document.getElementById("city").innerText = data.city;
+    document.getElementById("isp").innerText = data.org;
+
+    if (data.security && (data.security.vpn || data.security.proxy || data.security.tor)) {
+      document.getElementById("vpn").innerText = "Sí";
+    } else {
+      document.getElementById("vpn").innerText = "No";
+    }
+  })
+  .catch(() => {
+    document.getElementById("ip").innerText = "Error";
+    document.getElementById("vpn").innerText = "Error";
+    document.getElementById("country").innerText = "Error";
+    document.getElementById("city").innerText = "Error";
+    document.getElementById("isp").innerText = "Error";
+  });
+</script>
+
+</body>
+</html>
